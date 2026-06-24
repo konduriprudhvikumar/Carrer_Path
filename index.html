@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <title>CareerPath AI</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        margin: 40px;
+      }
+
+      textarea {
+        width: 500px;
+        height: 120px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin-top: 10px;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>CareerPath AI</h1>
+
+    <h2>Career Recommendation System</h2>
+
+    <form method="POST">
+      <textarea name="skills" placeholder="Enter your skills"></textarea>
+
+      <br />
+
+      <button type="submit">Recommend Career</button>
+    </form>
+
+    {% if result %}
+
+    <h2>Recommended Careers</h2>
+
+    {% for item in result %}
+
+    <div class="card">
+      <h3>{{ item.career }}</h3>
+
+      <p>
+        <b>Required Skills:</b>
+        {{ item.skills }}
+      </p>
+
+      <p>
+        <b>Roadmap:</b>
+        {{ item.roadmap }}
+      </p>
+    </div>
+
+    {% endfor %} {% endif %}
+  </body>
+</html>
